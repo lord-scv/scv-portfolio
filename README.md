@@ -2,9 +2,6 @@
 
 A production-ready full-stack portfolio website built with React + Vite (frontend), Node.js/Express (backend), and PostgreSQL via Prisma (database).
 
-**Live URL**: https://alexchen.dev  
-**API Base**: https://api.alexchen.dev/api
-
 ---
 
 ## Tech Stack
