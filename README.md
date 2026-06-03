@@ -1,4 +1,4 @@
-# Alex Chen — Personal Portfolio
+# scv — Personal Portfolio
 
 A production-ready full-stack portfolio website built with React + Vite (frontend), Node.js/Express (backend), and PostgreSQL via Prisma (database).
 
