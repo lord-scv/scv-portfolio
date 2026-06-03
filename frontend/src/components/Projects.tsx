@@ -188,8 +188,8 @@ export default function Projects() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const { data, isLoading, isError } = useProjects()
 
-  const projects   = isError ? FALLBACK_PROJECTS : (data?.data ?? [])
-  const showLoading = isLoading && !isError
+  const projects   = (!isLoading && (!data?.data || data.data.length === 0)) ? FALLBACK_PROJECTS : (data?.data ?? [])
+  const showLoading = isLoading && !isError && !projects.length
 
   const allTags = useMemo(() => {
     const tags = new Set<string>()

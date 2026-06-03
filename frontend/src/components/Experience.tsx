@@ -115,7 +115,7 @@ export default function Experience() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const { data, isLoading, isError } = useExperience()
 
-  const experiences = isError ? FALLBACK_EXPERIENCE : (data?.data ?? [])
+  const experiences = (!isLoading && (!data?.data || data.data.length === 0)) ? FALLBACK_EXPERIENCE : (data?.data ?? [])
 
   return (
     <section id="experience" className="section" style={{ background: 'var(--bg-secondary)' }} ref={ref}>

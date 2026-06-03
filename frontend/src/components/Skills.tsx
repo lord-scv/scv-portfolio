@@ -78,7 +78,7 @@ export default function Skills() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const { data, isLoading, isError } = useSkills()
 
-  const groupedSkills = isError ? FALLBACK_SKILLS : (data?.data ?? {})
+  const groupedSkills = (!isLoading && (!data?.data || Object.keys(data.data).length === 0)) ? FALLBACK_SKILLS : (data?.data ?? {})
 
   return (
     <section id="skills" className="section" style={{ background: 'var(--bg-secondary)' }} ref={ref}>
