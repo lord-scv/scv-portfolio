@@ -1,50 +1,58 @@
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
+'use client'
+
+import { useState } from 'react'
 
 export default function Footer() {
+  const [isFlying, setIsFlying] = useState(false)
+
+  const handleReturnToTop = () => {
+    if (isFlying) return
+    setIsFlying(true)
+    
+    // Smooth scroll up after rocket launches off screen
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 400)
+
+    // Reset rocket position after animation ends
+    setTimeout(() => {
+      setIsFlying(false)
+    }, 1200)
+  }
+
   return (
-    <footer
-      style={{
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--border-subtle)',
-        padding: '40px 0',
-      }}
-    >
-      <div
-        className="container"
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}
-      >
-        <div>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, color: 'var(--text-primary)' }}>
-            SCV<span style={{ color: 'var(--accent)' }}>.</span>
-          </span>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-secondary)', marginTop: 8 }}>
-            Designed & built by Sai Chaitanya Vukkalkar — {new Date().getFullYear()}
-          </p>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)', marginTop: 4 }}>
-            s.vukkalkar06@gmail.com · Hyderabad, India
+    <footer className="relative bg-black border-t border-emerald-500/5 py-12 text-[#f0fdf4] overflow-hidden select-none">
+      <div className="container flex flex-col md:flex-row items-center justify-between gap-8 max-w-6xl mx-auto">
+        
+        {/* Left - Branding & copyright */}
+        <div className="text-center md:text-left space-y-1.5">
+          <div className="font-display text-sm font-bold text-white tracking-widest">
+            SAI CHAITANYA VUKKALKAR
+          </div>
+          <p className="font-mono text-[9px] text-neutral-500 uppercase tracking-widest">
+            &copy; {new Date().getFullYear()} &middot; Shipped with Passion &amp; Shaders
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 16 }}>
-          {[
-            { href: 'https://github.com/lord-scv',                      icon: FiGithub,   label: 'GitHub' },
-            { href: 'https://linkedin.com/in/sai-chaitanya-vukkalkar', icon: FiLinkedin, label: 'LinkedIn' },
-            { href: 'mailto:s.vukkalkar06@gmail.com',                  icon: FiMail,     label: 'Email' },
-          ].map(({ href, icon: Icon, label }) => (
-            <a
-              key={label}
-              href={href}
-              aria-label={label}
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: 'var(--text-secondary)', fontSize: 18, transition: 'color 0.2s', textDecoration: 'none' }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--accent)' }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-secondary)' }}
-            >
-              <Icon />
-            </a>
-          ))}
+        {/* Right - Rocket elevator return-to-top */}
+        <div className="flex flex-col items-center gap-2">
+          <button
+            onClick={handleReturnToTop}
+            className={`text-lg w-10 h-10 border border-emerald-500/20 bg-emerald-950/20 hover:border-emerald-500 hover:bg-emerald-500/10 flex items-center justify-center rounded-full cursor-none transition-all ${
+              isFlying 
+                ? 'translate-y-[-100vh] scale-75 opacity-0 duration-1000 ease-[cubic-bezier(0.6,-0.28,0.735,0.045)]' 
+                : 'duration-300'
+            }`}
+            data-cursor-color="rgba(16, 185, 129, 0.3)"
+            aria-label="Return to top"
+          >
+            🚀
+          </button>
+          <span className="font-mono text-[8px] text-neutral-600 tracking-wider uppercase select-none">
+            Launch to Top
+          </span>
         </div>
+
       </div>
     </footer>
   )

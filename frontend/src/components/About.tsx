@@ -1,109 +1,126 @@
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+'use client'
 
-const STATS = [
-  { value: '12+', label: 'Projects Shipped' },
-  { value: '2026', label: 'B.Tech Graduating' },
-  { value: '5+',  label: 'Languages Spoken (code)' },
-]
+import { useRef, useEffect, useState } from 'react'
+import CrtTerminal from './ui/CrtTerminal'
 
 export default function About() {
-  const ref    = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+        }
+      },
+      { threshold: 0.15 }
+    )
+
+    const el = sectionRef.current
+    if (el) observer.observe(el)
+
+    return () => {
+      if (el) observer.unobserve(el)
+    }
+  }, [])
 
   return (
-    <section id="about" className="section" ref={ref}>
+    <section 
+      ref={sectionRef} 
+      id="about" 
+      className="section bg-black text-[#f0fdf4]"
+    >
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
+        
+        {/* Title Block */}
+        <div className="mb-16 md:mb-24">
           <p className="section-label">About</p>
           <h2 className="section-heading">A little about me</h2>
-        </motion.div>
+        </div>
 
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          {/* Text content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15 }}
-          >
-            {/* Status Badge */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 12,
-                padding: '8px 16px',
-                marginBottom: 24,
-              }}
+        {/* Split Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Left - 3D Perspective Card */}
+          <div className="flex justify-center items-center">
+            <div 
+              className="group w-full max-w-[340px] h-[450px] perspective-1000 cursor-none"
+              data-cursor-color="rgba(16, 185, 129, 0.2)"
             >
-              <div style={{
-                width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)',
-                boxShadow: '0 0 8px var(--accent)',
-                animation: 'pulse 2s ease-in-out infinite',
-              }} />
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-primary)', fontWeight: 500 }}>
-                Seeking Internship · Available 2026
-              </span>
-            </div>
-
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, marginBottom: 20, fontSize: 16 }}>
-              I'm a results-driven B.Tech Computer Science student at <strong style={{ color: 'var(--text-primary)' }}>CMR College of Engineering &amp; Technology, Hyderabad</strong>, with a builder's mindset and a portfolio of <strong style={{ color: 'var(--accent)' }}>12+ shipped projects</strong> spanning AI, full-stack web, IoT, and embedded systems.
-            </p>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, marginBottom: 20, fontSize: 16 }}>
-              I don't just learn frameworks — I deploy real products. My work ranges from <strong style={{ color: 'var(--text-primary)' }}>live AI platforms on Vercel</strong> (GeoSlide, AskMate, MuseAI) to <strong style={{ color: 'var(--text-primary)' }}>Arduino-powered hardware installations</strong>, demonstrating depth across the full engineering stack.
-            </p>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.85, fontSize: 16 }}>
-              My core interests are <strong style={{ color: 'var(--text-primary)' }}>AI &amp; Machine Learning</strong>, full-stack web development with Django and Node.js, and building systems that solve real-world problems. Currently looking for internship opportunities to grow fast and ship meaningful work.
-            </p>
-
-            {/* Core strengths */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24, marginBottom: 8 }}>
-              {['Analytical Thinking', 'Fast Learner', 'Team Collaboration', 'AI & ML Passion', 'Full-Stack Mindset'].map((s) => (
-                <span key={s} style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
-                  padding: '5px 12px',
-                  borderRadius: 999,
-                  border: '1px solid rgba(191,239,90,0.25)',
-                  color: 'var(--accent)',
-                  background: 'rgba(191,239,90,0.06)',
-                  letterSpacing: '0.04em',
-                }}>
-                  {s}
-                </span>
-              ))}
-            </div>
-
-            <div style={{ display: 'flex', gap: 32, marginTop: 28, flexWrap: 'wrap' }}>
-              {STATS.map(({ value, label }) => (
-                <div key={label}>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 300, color: 'var(--accent)', lineHeight: 1 }}>
-                    {value}
-                  </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-secondary)', marginTop: 6, letterSpacing: '0.05em' }}>
-                    {label}
+              <div className="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+                
+                {/* Front Side - Portrait Photo */}
+                <div className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden border border-emerald-500/20 bg-neutral-950 flex flex-col justify-end shadow-2xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img 
+                    src="/images/sai_portrait.png" 
+                    alt="Sai Chaitanya Vukkalkar" 
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                  />
+                  {/* Bottom Text Overlay */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent p-6 text-center">
+                    <h3 className="font-display text-lg font-bold text-white tracking-wide">Sai Chaitanya V.</h3>
+                    <p className="font-mono text-[10px] text-emerald-400 mt-1 uppercase tracking-wider">AI &amp; Full-Stack Builder</p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
 
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--accent); }
-          50% { opacity: 0.6; box-shadow: 0 0 20px var(--accent); }
-        }
-      `}</style>
+                {/* Back Side - Holographic Stats */}
+                <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-emerald-500/30 bg-neutral-950/90 backdrop-blur-xl p-8 flex flex-col justify-between shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+                  
+                  {/* Stats Title */}
+                  <div>
+                    <div className="flex items-center justify-between border-b border-emerald-500/10 pb-4 mb-6">
+                      <h4 className="font-mono text-xs uppercase tracking-[0.15em] text-emerald-400 font-semibold">
+                        System Metrics
+                      </h4>
+                      <span className="font-mono text-[10px] text-emerald-500/60">ONLINE</span>
+                    </div>
+
+                    {/* Stats List */}
+                    <div className="space-y-4 font-mono text-xs text-neutral-300">
+                      <div className="flex justify-between items-center">
+                        <span className="text-neutral-500">CGPA:</span>
+                        <span className="text-emerald-400 font-bold">8.40 / 10</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-neutral-500">GRADUATION:</span>
+                        <span className="text-emerald-400">2026</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-neutral-500">PROJECTS:</span>
+                        <span className="text-emerald-400">12+ Shipped</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-neutral-500">EXPERIENCE:</span>
+                        <span className="text-emerald-400">B.Tech Student Builder</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-neutral-500">INTERESTS:</span>
+                        <span className="text-emerald-400 text-right">AI, ML, WebSockets</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Glassmorphic Badge / Callout */}
+                  <div className="border border-emerald-500/10 bg-emerald-950/20 rounded-xl p-4 text-center font-mono text-[9px] uppercase tracking-widest text-emerald-400">
+                    🏆 Certified in AI Fundamentals
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          {/* Right - CRT Terminal */}
+          <div className="h-[450px]">
+            <CrtTerminal inView={inView} />
+          </div>
+
+        </div>
+
+      </div>
     </section>
   )
 }

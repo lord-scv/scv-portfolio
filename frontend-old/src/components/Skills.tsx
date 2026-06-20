@@ -1,6 +1,30 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useSkills, type Skill } from '../hooks/usePortfolioData'
+import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip'
+import ScrambleText from './ui/scramble-text'
+import TiltCard from './ui/TiltCard'
+
+const TECH_DESCRIPTIONS: Record<string, string> = {
+  'Python': 'High-level programming language widely used in AI, ML, backend services, and automation.',
+  'Java': 'Object-oriented programming language popular for enterprise systems and mobile apps.',
+  'SQL / MySQL': 'Relational database query language for retrieving and structuring system datasets.',
+  'HTML/CSS/JS': 'The core standards used to structure, style, and script interactive frontends.',
+  'Embedded C': 'Low-level dialect of C used to write microcode and firmware for hardware boards.',
+  'Django': 'Robust Python backend web framework promoting secure, clean, rapid product deployments.',
+  'Machine Learning': 'Data-driven mathematical models designed to recognize predictive patterns.',
+  'Scikit-learn': 'Classical machine learning library in Python for regression, clustering, and analysis.',
+  'NLP': 'Natural Language Processing algorithms enabling systems to parse human text and intent.',
+  'Node.js': 'Cross-platform runtime compiling JavaScript on server layers for quick data transfers.',
+  'WebSockets': 'Communication protocol establishing live, bidirectional sockets between client and hosts.',
+  'Git & GitHub': 'Version control ledger and platform for tracking commits and hosting workspace files.',
+  'Arduino': 'Open-source prototyping board and IDE mapping hardware outputs to environmental inputs.',
+  'Anaconda': 'Environment manager ensuring package isolation and reproducible scientific setups.',
+  'NumPy': 'Fundamental Python scientific package optimizing arrays and multi-dimensional matrices.',
+  'Matplotlib': 'Graph plotting and mathematical figure rendering library in Python.',
+  'Vercel': 'Frontend hosting platform built for speed and seamless Git deployments.',
+  'REST APIs': 'Representational State Transfer protocol structuring web requests and endpoints.',
+}
 
 // Real skills from Sai's resume
 const FALLBACK_SKILLS: Record<string, Skill[]> = {
@@ -87,6 +111,7 @@ export default function Skills() {
           initial={{ opacity: 0, y: 32 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
+          className={`blur-reveal ${inView ? 'revealed' : ''}`}
           style={{ textAlign: 'center', marginBottom: 16 }}
         >
           <p className="section-label">Skills</p>
@@ -115,35 +140,52 @@ export default function Skills() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: ci * 0.1 }}
-                  style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 16,
-                    padding: 28,
-                  }}
                 >
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 12,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      color: 'var(--text-secondary)',
-                      marginBottom: 20,
-                    }}
+                  <TiltCard
+                    className="glass-card h-full"
+                    style={{ padding: 28 }}
                   >
-                    {meta.label}
-                  </h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {skills.map((skill) => (
-                      <div key={skill.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span className={`tag ${meta.className}`} style={{ fontSize: 12 }}>
-                          {skill.name}
-                        </span>
-                        <ProficiencyDots level={skill.proficiency} />
-                      </div>
-                    ))}
-                  </div>
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 12,
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: 'var(--text-secondary)',
+                        marginBottom: 20,
+                      }}
+                    >
+                      {meta.label}
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                      {skills.map((skill) => {
+                        const desc = TECH_DESCRIPTIONS[skill.name] || `${skill.name} technology integration.`
+                        return (
+                          <div key={skill.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <span 
+                                  className={`tag ${meta.className} cursor-help`} 
+                                  style={{ fontSize: 12 }}
+                                >
+                                  <ScrambleText 
+                                    text={skill.name} 
+                                    autoStart={false} 
+                                    scrambleOnHover={true} 
+                                    speed={75} 
+                                  />
+                                </span>
+                              </TooltipTrigger>
+                              <TooltipContent className="bg-neutral-900 border border-white/10 text-white font-sans text-xs px-3 py-1.5 max-w-[220px]">
+                                {desc}
+                              </TooltipContent>
+                            </Tooltip>
+                            <ProficiencyDots level={skill.proficiency} />
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </TiltCard>
                 </motion.div>
               )
             })}
