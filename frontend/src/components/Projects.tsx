@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 
@@ -109,8 +109,18 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
   const cardRef = useRef<HTMLDivElement>(null)
   const [coords, setCoords] = useState({ x: 0, y: 0 })
   const [isHovered, setIsHovered] = useState(false)
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
+
+  useEffect(() => {
+    setIsTouchDevice(
+      'ontouchstart' in window ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia('(pointer: coarse)').matches
+    )
+  }, [])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isTouchDevice) return
     const card = cardRef.current
     if (!card) return
     const rect = card.getBoundingClientRect()
@@ -119,18 +129,28 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
     setCoords({ x, y })
   }
 
+  const handleMouseEnter = () => {
+    if (isTouchDevice) return
+    setIsHovered(true)
+  }
+
+  const handleMouseLeave = () => {
+    if (isTouchDevice) return
+    setIsHovered(false)
+    setCoords({ x: 0, y: 0 })
+  }
+
+  const active = isHovered && !isTouchDevice
+
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => {
-        setIsHovered(false)
-        setCoords({ x: 0, y: 0 })
-      }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       className={`transition-all duration-200 ease-out ${className}`}
       style={{
-        transform: isHovered 
+        transform: active 
           ? `perspective(1000px) rotateY(${coords.x * 12}deg) rotateX(${-coords.y * 12}deg) scale3d(1.015, 1.015, 1.015)` 
           : 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)',
         transformStyle: 'preserve-3d',
@@ -139,7 +159,7 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
       <div 
         className="w-full h-full"
         style={{ 
-          transform: isHovered ? 'translateZ(15px)' : 'translateZ(0px)', 
+          transform: active ? 'translateZ(15px)' : 'translateZ(0px)', 
           transition: 'transform 0.2s' 
         }}
       >

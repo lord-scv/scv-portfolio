@@ -16,14 +16,22 @@ export default function CustomCursor() {
   const [isClicked, setIsClicked] = useState(false)
   const isClickedRef = useRef(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
 
   const trailParticles = useRef<Array<{ x: number; y: number; alpha: number; size: number }>>([])
+
+  useEffect(() => {
+    const checkTouch = () => {
+      return 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches
+    }
+    setIsTouchDevice(checkTouch())
+  }, [])
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     setPrefersReducedMotion(mediaQuery.matches)
     
-    if (mediaQuery.matches) return
+    if (mediaQuery.matches || isTouchDevice) return
 
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX: x, clientY: y } = e
@@ -143,9 +151,9 @@ export default function CustomCursor() {
       window.removeEventListener('resize', resizeCanvas)
       cancelAnimationFrame(animationFrameId)
     }
-  }, [prefersReducedMotion])
+  }, [prefersReducedMotion, isTouchDevice])
 
-  if (prefersReducedMotion) return null
+  if (prefersReducedMotion || isTouchDevice) return null
 
   return (
     <>

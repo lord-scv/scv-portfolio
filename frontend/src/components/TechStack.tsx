@@ -138,7 +138,7 @@ export default function TechStack() {
         </div>
 
         {/* Center Node + Orbital Rings Panel */}
-        <div className="relative w-full max-w-[600px] h-[600px] flex items-center justify-center scale-90 sm:scale-100">
+        <div className="hidden md:flex relative w-full max-w-[600px] h-[600px] items-center justify-center scale-90 sm:scale-100">
           
           {/* Inner space grid overlay */}
           <div className="absolute inset-0 bg-radial-grid opacity-[0.015] pointer-events-none" />
@@ -161,7 +161,7 @@ export default function TechStack() {
         </div>
 
         {/* Tooltip Panel */}
-        <div className="h-20 max-w-md w-full text-center mt-12 px-6 flex items-center justify-center border border-emerald-500/10 bg-neutral-950/40 backdrop-blur-md rounded-2xl">
+        <div className="hidden md:flex h-20 max-w-md w-full text-center mt-12 px-6 items-center justify-center border border-emerald-500/10 bg-neutral-950/40 backdrop-blur-md rounded-2xl">
           <AnimatePresence mode="wait">
             {hoveredSkill ? (
               <motion.div 
@@ -190,6 +190,102 @@ export default function TechStack() {
               </motion.span>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* Mobile View: Grid Layout */}
+        <div className="w-full max-w-2xl md:hidden px-4 space-y-8 relative z-20">
+          {/* Languages Group */}
+          {(filter === 'All' || filter === 'Languages') && (
+            <div className="space-y-4">
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 border-b border-emerald-500/10 pb-2">
+                Languages
+              </h3>
+              <div className="grid grid-cols-1 gap-4">
+                {LANGUAGES.map((skill) => (
+                  <div key={skill.name} className="p-4 rounded-xl border border-emerald-500/10 bg-neutral-950/40 backdrop-blur-sm space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="font-mono text-xs text-neutral-200 font-bold uppercase tracking-wider">{skill.name}</span>
+                      <div className="flex gap-1">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <div
+                            key={i}
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              i < skill.level ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]' : 'bg-neutral-800'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="font-sans text-[11px] text-neutral-400 leading-relaxed">
+                      {skill.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Frameworks Group */}
+          {(filter === 'All' || filter === 'Frameworks') && (
+            <div className="space-y-4">
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 border-b border-emerald-500/10 pb-2">
+                Frameworks &amp; Libraries
+              </h3>
+              <div className="grid grid-cols-1 gap-4">
+                {FRAMEWORKS.map((skill) => (
+                  <div key={skill.name} className="p-4 rounded-xl border border-emerald-500/10 bg-neutral-950/40 backdrop-blur-sm space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="font-mono text-xs text-neutral-200 font-bold uppercase tracking-wider">{skill.name}</span>
+                      <div className="flex gap-1">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <div
+                            key={i}
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              i < skill.level ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]' : 'bg-neutral-800'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="font-sans text-[11px] text-neutral-400 leading-relaxed">
+                      {skill.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Tools Group */}
+          {(filter === 'All' || filter === 'Tools') && (
+            <div className="space-y-4">
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 border-b border-emerald-500/10 pb-2">
+                Tools &amp; Technologies
+              </h3>
+              <div className="grid grid-cols-1 gap-4">
+                {TOOLS.map((skill) => (
+                  <div key={skill.name} className="p-4 rounded-xl border border-emerald-500/10 bg-neutral-950/40 backdrop-blur-sm space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="font-mono text-xs text-neutral-200 font-bold uppercase tracking-wider">{skill.name}</span>
+                      <div className="flex gap-1">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <div
+                            key={i}
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              i < skill.level ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]' : 'bg-neutral-800'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="font-sans text-[11px] text-neutral-400 leading-relaxed">
+                      {skill.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
       </div>
