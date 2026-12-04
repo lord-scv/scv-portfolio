@@ -132,8 +132,7 @@ export default function Contact() {
                   <div className="font-mono text-[9px] text-neutral-500 uppercase tracking-widest mb-1">Email</div>
                   <a 
                     href="mailto:s.vukkalkar06@gmail.com" 
-                    className="font-mono text-[11px] md:text-xs text-neutral-300 hover:text-emerald-400 transition-colors cursor-none"
-                    data-cursor-color="rgba(16, 185, 129, 0.15)"
+                    className="font-mono text-[11px] md:text-xs text-neutral-300 hover:text-emerald-400 transition-colors break-all"
                   >
                     s.vukkalkar06@gmail.com
                   </a>
@@ -166,8 +165,7 @@ export default function Contact() {
                     href="https://linkedin.com/in/sai-chaitanya-vukkalkar" 
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-[11px] md:text-xs text-neutral-300 hover:text-emerald-400 transition-colors cursor-none"
-                    data-cursor-color="rgba(16, 185, 129, 0.15)"
+                    className="font-mono text-[11px] md:text-xs text-neutral-300 hover:text-emerald-400 transition-colors break-all"
                   >
                     in/sai-chaitanya-vukkalkar
                   </a>
@@ -193,7 +191,7 @@ export default function Contact() {
           </div>
 
           {/* Right - Contact form inside spotlight wrapper */}
-          <SpotlightCard className="p-8 border border-emerald-500/10 bg-neutral-950/50 backdrop-blur-xl rounded-2xl shadow-2xl hover:border-emerald-500/20 transition-all">
+          <SpotlightCard className="p-5 sm:p-8 border border-emerald-500/10 bg-neutral-950/50 backdrop-blur-xl rounded-2xl shadow-2xl hover:border-emerald-500/20 transition-all">
             {status === 'success' ? (
               <div className="py-12 text-center flex flex-col items-center justify-center">
                 <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/35 flex items-center justify-center mb-6 text-emerald-400">
@@ -227,7 +225,7 @@ export default function Contact() {
                     placeholder="Jane Smith"
                     value={form.name}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-xl bg-black/50 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 transition-colors cursor-none ${
+                    className={`w-full px-4 py-3 border rounded-xl bg-black/50 text-white font-mono text-base sm:text-xs focus:outline-none focus:border-emerald-500 transition-colors ${
                       errors.name ? 'border-red-500/50' : 'border-emerald-500/10'
                     }`}
                   />
@@ -249,7 +247,7 @@ export default function Contact() {
                     placeholder="jane@company.com"
                     value={form.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-xl bg-black/50 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 transition-colors cursor-none ${
+                    className={`w-full px-4 py-3 border rounded-xl bg-black/50 text-white font-mono text-base sm:text-xs focus:outline-none focus:border-emerald-500 transition-colors ${
                       errors.email ? 'border-red-500/50' : 'border-emerald-500/10'
                     }`}
                   />
@@ -271,7 +269,7 @@ export default function Contact() {
                     placeholder="Tell me about the opportunity or project..."
                     value={form.message}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-xl bg-black/50 text-white font-mono text-xs focus:outline-none focus:border-emerald-500 transition-colors cursor-none ${
+                    className={`w-full px-4 py-3 border rounded-xl bg-black/50 text-white font-mono text-base sm:text-xs focus:outline-none focus:border-emerald-500 transition-colors ${
                       errors.message ? 'border-red-500/50' : 'border-emerald-500/10'
                     }`}
                   />
@@ -292,8 +290,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-black font-mono text-xs tracking-[0.15em] font-bold rounded-xl transition-all inline-flex items-center gap-2 cursor-none"
-                  data-cursor-color="rgba(16, 185, 129, 0.25)"
+                  className="w-full sm:w-auto px-6 py-3.5 sm:py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-black font-mono text-xs tracking-[0.15em] font-bold rounded-xl transition-all inline-flex items-center justify-center gap-2"
                 >
                   <Send size={12} />
                   <span>{status === 'loading' ? 'SENDING...' : 'SEND MESSAGE'}</span>

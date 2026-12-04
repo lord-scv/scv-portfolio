@@ -3,7 +3,25 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  html[data-phosphor="emerald"] {
+    --p-50: 236 253 245;
+    --p-100: 209 250 229;
+    --p-200: 167 243 208;
+    --p-300: 110 231 183;
+    --p-400: 52 211 153;
+    --p-500: 16 185 129;
+    --p-600: 5 150 105;
+    --p-700: 4 120 87;
+    --p-800: 6 95 70;
+    --p-900: 6 78 59;
+    --p-950: 2 44 34;
+
+    --p-rgb: 16, 185, 129;
+    --p-hex: #10b981;
+    --p-hex-bright: #34d399;
+    --p-hex-deep: #022c22;
+
     --bg-primary: #050505;
     --bg-secondary: #0a0a0f;
     --bg-card: #0f1712;
@@ -11,30 +29,113 @@
     --text-secondary: #86efac;
     --accent: #22c55e;
     --accent-emerald: #10b981;
-    --accent-dim: rgba(34, 197, 94, 0.12);
-    --accent-glow: rgba(34, 197, 94, 0.3);
-    --border-subtle: rgba(34, 197, 94, 0.15);
-    --border-hover: rgba(34, 197, 94, 0.4);
-    
+    --accent-dim: rgba(16, 185, 129, 0.12);
+    --accent-glow: rgba(16, 185, 129, 0.3);
+    --border-subtle: rgba(16, 185, 129, 0.15);
+    --border-hover: rgba(16, 185, 129, 0.4);
     --foreground: #f0fdf4;
     --background: #050505;
   }
 
-  .light {
-    --bg-primary: #f4fbf7;
-    --bg-secondary: #e6f7ed;
-    --bg-card: #ffffff;
-    --text-primary: #14532d;
-    --text-secondary: #166534;
-    --accent: #15803d;
-    --accent-emerald: #047857;
-    --accent-dim: rgba(21, 128, 61, 0.1);
-    --accent-glow: rgba(21, 128, 61, 0.2);
-    --border-subtle: rgba(21, 128, 61, 0.2);
-    --border-hover: rgba(21, 128, 61, 0.5);
-    
-    --foreground: #14532d;
-    --background: #f4fbf7;
+  html[data-phosphor="amber"] {
+    --p-50: 255 251 235;
+    --p-100: 254 243 199;
+    --p-200: 253 230 138;
+    --p-300: 252 211 77;
+    --p-400: 251 191 36;
+    --p-500: 245 158 11;
+    --p-600: 217 119 6;
+    --p-700: 180 83 9;
+    --p-800: 146 64 14;
+    --p-900: 120 53 15;
+    --p-950: 69 26 3;
+
+    --p-rgb: 245, 158, 11;
+    --p-hex: #f59e0b;
+    --p-hex-bright: #fbbf24;
+    --p-hex-deep: #2d1802;
+
+    --text-primary: #fffbeb;
+    --text-secondary: #fde68a;
+    --accent: #f59e0b;
+    --accent-emerald: #d97706;
+    --accent-dim: rgba(245, 158, 11, 0.12);
+    --accent-glow: rgba(245, 158, 11, 0.3);
+    --border-subtle: rgba(245, 158, 11, 0.18);
+    --border-hover: rgba(245, 158, 11, 0.45);
+    --foreground: #fffbeb;
+  }
+
+  html[data-phosphor="cyan"] {
+    --p-50: 236 254 255;
+    --p-100: 207 250 254;
+    --p-200: 165 243 252;
+    --p-300: 103 232 249;
+    --p-400: 34 211 238;
+    --p-500: 6 182 212;
+    --p-600: 8 145 178;
+    --p-700: 14 116 144;
+    --p-800: 21 94 117;
+    --p-900: 22 78 99;
+    --p-950: 8 51 68;
+
+    --p-rgb: 6, 182, 212;
+    --p-hex: #06b6d4;
+    --p-hex-bright: #22d3ee;
+    --p-hex-deep: #04252e;
+
+    --text-primary: #ecfeff;
+    --text-secondary: #a5f3fc;
+    --accent: #06b6d4;
+    --accent-emerald: #0891b2;
+    --accent-dim: rgba(6, 182, 212, 0.12);
+    --accent-glow: rgba(6, 182, 212, 0.3);
+    --border-subtle: rgba(6, 182, 212, 0.18);
+    --border-hover: rgba(6, 182, 212, 0.45);
+    --foreground: #ecfeff;
+  }
+
+  html[data-phosphor="crimson"] {
+    --p-50: 254 242 242;
+    --p-100: 254 226 226;
+    --p-200: 254 202 202;
+    --p-300: 252 165 165;
+    --p-400: 248 113 113;
+    --p-500: 239 68 68;
+    --p-600: 220 38 38;
+    --p-700: 185 28 28;
+    --p-800: 153 27 27;
+    --p-900: 127 29 29;
+    --p-950: 69 10 10;
+
+    --p-rgb: 239, 68, 68;
+    --p-hex: #ef4444;
+    --p-hex-bright: #f87171;
+    --p-hex-deep: #2b0606;
+
+    --text-primary: #fef2f2;
+    --text-secondary: #fecaca;
+    --accent: #ef4444;
+    --accent-emerald: #dc2626;
+    --accent-dim: rgba(239, 68, 68, 0.12);
+    --accent-glow: rgba(239, 68, 68, 0.3);
+    --border-subtle: rgba(239, 68, 68, 0.18);
+    --border-hover: rgba(239, 68, 68, 0.45);
+    --foreground: #fef2f2;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: none !important;
+  }
+
+  input,
+  textarea {
+    cursor: text !important;
   }
 }
 
@@ -42,27 +143,23 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  cursor: none !important; /* Hide default cursor to use dual custom cursor */
 }
 
-/* Let the cursor be normal on iframe/native elements if needed, but for portfolio custom cursor is best */
 html, body {
-  scroll-behavior: smooth;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Selection style */
 ::selection {
-  background: var(--accent);
-  color: var(--bg-primary);
+  background: var(--p-hex);
+  color: #050505;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -74,20 +171,57 @@ html, body {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--p-hex);
 }
 
 /* Custom Utilities & Components */
 .section {
   position: relative;
-  padding: 120px 0;
+  padding: 68px 0;
   width: 100%;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 112px 0;
+  }
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 18px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+.section-label {
+  font-family: var(--font-mono), "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--p-hex-bright);
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.bg-radial-grid {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(var(--p-rgb), 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--p-rgb), 0.14) 1px, transparent 1px);
 }
 
 /* Film Grain Overlay */
@@ -108,42 +242,84 @@ html, body {
   overflow: hidden;
   background: #020202;
   border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.15), 0 0 10px rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 0 24px rgba(var(--p-rgb), 0.16), 0 0 12px rgba(0, 0, 0, 0.85);
 }
 .crt-screen::before {
   content: " ";
   display: block;
   position: absolute;
   top: 0; left: 0; bottom: 0; right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.015), rgba(0, 0, 255, 0.04));
   z-index: 2;
   background-size: 100% 4px, 6px 100%;
   pointer-events: none;
 }
-.crt-screen::after {
-  content: " ";
-  display: block;
+
+/* Animated Border Beam for featured Bento cards */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam-card {
+  position: relative;
+}
+
+.border-beam-card::before {
+  content: "";
   position: absolute;
-  top: 0; left: 0; bottom: 0; right: 0;
-  background: rgba(18, 16, 16, 0.1);
-  opacity: 0;
-  z-index: 2;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 260deg,
+    rgba(var(--p-rgb), 0.15) 285deg,
+    var(--p-hex-bright) 325deg,
+    rgba(var(--p-rgb), 0.15) 355deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
   pointer-events: none;
-  animation: crt-flicker 0.15s infinite;
+  animation: border-beam-spin 5s linear infinite;
+  z-index: 20;
 }
 
-@keyframes crt-flicker {
-  0% { opacity: 0.18; }
-  50% { opacity: 0.22; }
-  100% { opacity: 0.18; }
+/* Kinetic Marquee animations */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
-/* Concentric radar waves */
-.radar-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(34, 197, 94, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 197, 94, 0.04) 1px, transparent 1px);
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 36s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
 }
 
 /* 3D card wrapper */
@@ -161,7 +337,6 @@ html, body {
   transform-style: preserve-3d;
 }
 
-/* Glitch scrambler effect helper */
 .font-display-custom {
   font-family: var(--font-display), 'Space Grotesk', sans-serif;
 }
@@ -172,7 +347,6 @@ html, body {
   font-family: var(--font-body), 'Inter', sans-serif;
 }
 
-/* Clip Path reveals */
 .reveal-clip {
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
   transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -181,37 +355,12 @@ html, body {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* Custom gradients & animations without blue/purple */
-.mesh-gradient-green {
-  background-color: #000000;
-  background-image: 
-    radial-gradient(at 10% 20%, rgba(34, 197, 94, 0.15) 0px, transparent 50%),
-    radial-gradient(at 90% 80%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(20, 83, 45, 0.2) 0px, transparent 50%);
-}
-
-.gradient-text-shimmer {
-  background: linear-gradient(
-    90deg, 
-    #22c55e 0%, 
-    #4ade80 25%, 
-    #a3e635 50%, 
-    #4ade80 75%, 
-    #22c55e 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-shimmer 4s linear infinite;
-}
-
 @keyframes text-shimmer {
   to {
     background-position: 200% center;
   }
 }
 
-/* Hide cursor styles for scroll fallback on mobile */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }

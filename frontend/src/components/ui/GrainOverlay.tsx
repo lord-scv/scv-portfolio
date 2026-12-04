@@ -1,46 +1,18 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-
 export default function GrainOverlay() {
-  const filterRef = useRef<SVGFETurbulenceElement>(null)
-
-  useEffect(() => {
-    let frameId: number
-    let seed = 0
-
-    const updateGrain = () => {
-      seed = (seed + 1) % 1000
-      if (filterRef.current) {
-        filterRef.current.setAttribute('seed', seed.toString())
-      }
-      frameId = requestAnimationFrame(updateGrain)
-    }
-
-    frameId = requestAnimationFrame(updateGrain)
-    return () => cancelAnimationFrame(frameId)
-  }, [])
+  // Static ultra-lightweight SVG noise data-URI tile (zero per-frame CPU/GPU turbulence cost)
+  const noiseSvg = `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E")`
 
   return (
-    <>
-      <svg className="absolute w-0 h-0 hidden" aria-hidden="true">
-        <filter id="noiseFilter">
-          <feTurbulence
-            ref={filterRef}
-            type="fractalNoise"
-            baseFrequency="0.8"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.05 0" />
-        </filter>
-      </svg>
-      <div
-        className="fixed inset-0 pointer-events-none z-[9999] opacity-50"
-        style={{
-          filter: 'url(#noiseFilter)',
-        }}
-      />
-    </>
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-[900] opacity-[0.045]"
+      style={{
+        backgroundImage: noiseSvg,
+        backgroundRepeat: 'repeat',
+        backgroundSize: '160px 160px',
+      }}
+    />
   )
 }

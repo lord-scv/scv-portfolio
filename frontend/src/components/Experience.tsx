@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from 'react'
 import { motion, useScroll } from 'framer-motion'
-import { Calendar } from 'lucide-react'
+import { Calendar, Award } from 'lucide-react'
 
 interface ExperienceItem {
   id: number
@@ -16,33 +16,58 @@ interface ExperienceItem {
 const EXPERIENCES: ExperienceItem[] = [
   {
     id: 1,
-    role: 'B.Tech – Computer Science & Engineering',
-    company: 'CMR College of Engineering & Technology',
-    companyUrl: 'https://cmrcet.ac.in',
-    period: 'Aug 2022 — Present',
+    role: 'Virtual Artificial Intelligence Research Intern',
+    company: 'YuvaIntern',
+    companyUrl: 'https://github.com/lord-scv',
+    period: 'Completed · 2026',
     bullets: [
-      'Focusing academic study on AI Foundations, Machine Learning, and relational data architecture.',
-      'Shipped 12+ premium developer portfolio projects across AI applications, real-time websockets, and embedded systems.',
-      'Deployed live models to server layers with custom Anaconda configurations on Vercel.',
-      'Completed certifications in AI Fundamentals, Machine Learning Basics, Java, and DBMS.'
-    ]
+      'Conducted applied AI research spanning retrieval-augmented generation (RAG), semantic embeddings, and computer vision pipelines.',
+      'Prototyped and evaluated inference workflows from model experimentation through REST API serving.',
+    ],
   },
   {
     id: 2,
-    role: 'Independent Projects Builder',
-    company: 'Open Source / GitHub',
+    role: 'Java Programming Intern',
+    company: 'CodeAlpha',
     companyUrl: 'https://github.com/lord-scv',
-    period: 'Jan 2023 — Present',
+    period: 'May — June 2026',
     bullets: [
-      'Engineered MuseAI - a music synthesis platform covering systemic PRDs, tech designs, and live deployments.',
-      'Built AskMate conversational NLP AI web bot and GeoSlide landslide sensor predictor.',
-      'Created real-time bidirectional messaging channels using node sockets and persisting MySQL datastores.',
-      'Developed custom firmware nodes using Embedded C for Arduino sensor arrays.'
-    ]
-  }
+      'Engineered object-oriented Java applications emphasizing clean data structures, modular design, and algorithmic problem solving.',
+      'Delivered tested software modules following version-controlled Git workflows.',
+    ],
+  },
+  {
+    id: 3,
+    role: 'Bachelor of Technology (B.Tech) — Computer Science',
+    company: 'CMR College of Engineering & Technology',
+    companyUrl: 'https://cmrcet.ac.in',
+    period: 'Hyderabad, India · Class of 2026',
+    bullets: [
+      'Focused on applied AI, Computer Vision (YOLOv8, DeepSORT, OpenCV, ONNX), and backend web engineering (FastAPI, Django, Express).',
+      'Shipped production-deployed AI and full-stack applications including AskMate, TrackVision, DeepGuard, GeoSlide, TaskFlow, and AskBot.',
+    ],
+  },
 ]
 
-export function CgpaGauge() {
+const CERTIFICATIONS = [
+  {
+    title: 'Foundations of AI and Machine Learning',
+    issuer: 'Coursera',
+    date: 'July 2026',
+  },
+  {
+    title: 'Virtual AI Research Internship',
+    issuer: 'YuvaIntern',
+    date: '2026',
+  },
+  {
+    title: 'Java Programming Internship',
+    issuer: 'CodeAlpha',
+    date: 'May–June 2026',
+  },
+]
+
+export function ReadinessGauge() {
   const [progress, setProgress] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -50,7 +75,7 @@ export function CgpaGauge() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => setProgress(84), 300)
+          setTimeout(() => setProgress(92), 200)
         }
       },
       { threshold: 0.1 }
@@ -69,16 +94,13 @@ export function CgpaGauge() {
   const offset = circumference - (progress / 100) * circumference
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-4 p-6 border border-emerald-500/10 bg-neutral-950/40 backdrop-blur-md rounded-2xl w-full max-w-[200px] mx-auto shadow-xl">
+    <div
+      ref={ref}
+      className="flex flex-col items-center gap-4 p-6 border border-emerald-500/15 bg-neutral-950/50 backdrop-blur-md rounded-2xl w-full max-w-[230px] mx-auto shadow-xl"
+    >
       <div className="relative w-32 h-32 flex items-center justify-center">
         <svg className="w-full h-full transform -rotate-90">
-          <circle
-            cx="64"
-            cy="64"
-            r={radius}
-            className="stroke-neutral-900 fill-none"
-            strokeWidth="5"
-          />
+          <circle cx="64" cy="64" r={radius} className="stroke-neutral-900 fill-none" strokeWidth="5" />
           <circle
             cx="64"
             cy="64"
@@ -88,18 +110,20 @@ export function CgpaGauge() {
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             style={{
-              filter: 'drop-shadow(0 0 6px rgba(16, 185, 129, 0.4))'
+              filter: 'drop-shadow(0 0 6px rgba(var(--p-rgb), 0.45))',
             }}
           />
         </svg>
 
         <div className="absolute flex flex-col items-center justify-center">
-          <span className="font-mono text-lg font-black text-emerald-400 leading-none">8.40</span>
-          <span className="font-mono text-[8px] text-neutral-500 uppercase tracking-widest mt-1">CGPA</span>
+          <span className="font-mono text-lg font-black text-emerald-400 leading-none">2026</span>
+          <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-widest mt-1">
+            2 Internships
+          </span>
         </div>
       </div>
-      <div className="font-mono text-[9px] text-neutral-500 uppercase tracking-widest text-center leading-none">
-        Academic Score
+      <div className="font-mono text-[9px] text-neutral-400 uppercase tracking-widest text-center leading-relaxed">
+        AI / ML &amp; Software Eng.
       </div>
     </div>
   )
@@ -107,105 +131,102 @@ export function CgpaGauge() {
 
 export default function Experience() {
   const containerRef = useRef<HTMLDivElement>(null)
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start center", "end center"]
+    offset: ['start center', 'end center'],
   })
 
   return (
     <section id="experience" className="section bg-black text-[#f0fdf4] border-b border-emerald-500/5">
       <div className="container">
-        
         {/* Title */}
-        <div className="mb-16 md:mb-24">
+        <div className="mb-10 sm:mb-16 md:mb-24">
           <p className="section-label">Journey</p>
-          <h2 className="section-heading">Education &amp; Experience</h2>
+          <h2 className="section-heading">Internships, Education &amp; Certs</h2>
         </div>
 
-        {/* Layout split: Left is Timeline, Right is CGPA / stats summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 items-start max-w-6xl mx-auto">
-          
-          {/* Timeline Cards (Left 3 columns on large screens) */}
-          <div ref={containerRef} className="lg:col-span-3 relative pl-8 md:pl-12 space-y-12">
-            
-            {/* Scroll-tracked Vertical Line */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-12 items-start max-w-6xl mx-auto">
+          {/* Timeline Cards */}
+          <div ref={containerRef} className="lg:col-span-3 relative pl-8 md:pl-12 space-y-8 sm:space-y-10">
             <div className="absolute left-3.5 md:left-5 top-2 bottom-4 w-[2px] bg-neutral-900 rounded-full">
-              <motion.div 
-                className="w-full bg-gradient-to-b from-emerald-500 via-green-500 to-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.5)] origin-top rounded-full"
-                style={{ 
-                  scaleY: scrollYProgress, 
-                  height: '100%' 
+              <motion.div
+                className="w-full bg-gradient-to-b from-emerald-500 via-green-500 to-emerald-400 shadow-[0_0_10px_rgba(var(--p-rgb),0.5)] origin-top rounded-full"
+                style={{
+                  scaleY: scrollYProgress,
+                  height: '100%',
                 }}
               />
             </div>
 
             {EXPERIENCES.map((exp) => (
               <div key={exp.id} className="relative group">
-                
-                {/* Node dot on timeline */}
-                <div 
-                  className="absolute -left-[30px] md:-left-[43px] top-1.5 w-3.5 h-3.5 rounded-full border border-emerald-500/30 bg-black z-10 flex items-center justify-center transition-all duration-300 group-hover:border-emerald-500 group-hover:shadow-[0_0_8px_rgba(16,185,129,0.8)]"
-                >
+                <div className="absolute -left-6 md:-left-[40px] top-2 w-3.5 h-3.5 rounded-full border border-emerald-500/30 bg-black z-10 flex items-center justify-center transition-all duration-300 group-hover:border-emerald-500 group-hover:shadow-[0_0_8px_rgba(var(--p-rgb),0.8)]">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 group-hover:bg-emerald-500 transition-colors" />
                 </div>
 
-                {/* Experience Detail Card */}
-                <div className="border border-emerald-500/5 bg-neutral-950/40 p-6 md:p-8 rounded-2xl hover:border-emerald-500/20 transition-all duration-300 shadow-2xl">
-                  
-                  {/* Period */}
+                <div className="border border-emerald-500/10 bg-neutral-950/50 p-5 sm:p-6 md:p-8 rounded-2xl hover:border-emerald-500/25 transition-all duration-300 shadow-2xl">
                   <div className="flex items-center gap-2 text-neutral-500 font-mono text-[10px] uppercase tracking-wider mb-3">
-                    <Calendar size={12} className="text-emerald-500/60" />
+                    <Calendar size={12} className="text-emerald-500/70" />
                     <span>{exp.period}</span>
                   </div>
 
-                  {/* Title & Company */}
                   <h3 className="font-display text-lg md:text-xl font-bold text-white mb-1">
                     {exp.role}
                   </h3>
-                  <a 
-                    href={exp.companyUrl} 
-                    target="_blank" 
+                  <a
+                    href={exp.companyUrl}
+                    target="_blank"
                     rel="noreferrer"
-                    className="inline-block font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors cursor-none mb-6"
-                    data-cursor-color="rgba(16, 185, 129, 0.15)"
+                    className="inline-block font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors mb-5"
                   >
                     {exp.company} &rarr;
                   </a>
 
-                  {/* Bullets */}
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5">
                     {exp.bullets.map((b, i) => (
-                      <li key={i} className="flex gap-3 text-xs md:text-sm text-neutral-400 leading-relaxed">
+                      <li key={i} className="flex gap-3 text-xs md:text-sm text-neutral-300 leading-relaxed">
                         <span className="text-emerald-500 flex-shrink-0 mt-1">&#8227;</span>
                         <span>{b}</span>
                       </li>
                     ))}
                   </ul>
-
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Academic Info Panel (Right 1 column) */}
+          {/* Right Sidebar: Gauge & Certifications */}
           <div className="lg:col-span-1 flex flex-col gap-6 w-full">
-            <CgpaGauge />
-            
-            {/* Quick credentials card */}
-            <div className="p-6 border border-emerald-500/5 bg-neutral-950/30 rounded-2xl font-mono text-[10px] tracking-wide text-neutral-400 space-y-3 shadow-lg">
-              <div className="text-emerald-400 font-bold border-b border-emerald-500/10 pb-2 mb-2 uppercase">
-                Academic Details
+            <ReadinessGauge />
+
+            <div className="p-5 border border-emerald-500/15 bg-neutral-950/50 rounded-2xl font-mono text-[10px] tracking-wide text-neutral-300 space-y-3 shadow-lg">
+              <div className="flex items-center gap-1.5 text-emerald-400 font-bold border-b border-emerald-500/15 pb-2 uppercase">
+                <Award className="w-3.5 h-3.5" />
+                <span>Certifications</span>
               </div>
-              <div>CMRCET Hyderabad</div>
-              <div>Dept: CSE (B.Tech)</div>
-              <div>Graduation: June 2026</div>
-              <div>Affiliated to JNTUH</div>
+              <div className="space-y-3">
+                {CERTIFICATIONS.map((c) => (
+                  <div key={c.title} className="space-y-0.5">
+                    <div className="text-white font-semibold leading-snug">{c.title}</div>
+                    <div className="text-neutral-500">
+                      {c.issuer} · {c.date}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-5 border border-emerald-500/10 bg-neutral-950/30 rounded-2xl font-mono text-[10px] tracking-wide text-neutral-400 space-y-2 shadow-lg">
+              <div className="text-emerald-400 font-bold border-b border-emerald-500/10 pb-2 uppercase">
+                Education
+              </div>
+              <div className="text-white">CMRCET Hyderabad</div>
+              <div>Bachelor of Technology (B.Tech)</div>
+              <div>Applied AI · CV · Backend</div>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   )
